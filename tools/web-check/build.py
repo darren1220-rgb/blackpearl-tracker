@@ -27,7 +27,9 @@ for r in R[2:]:
     except Exception: continue
     name = fix.get(str(pid), s(r[1])) if re.search("[�]|[淲紲残檨眬鞓ů]", s(r[1])) else s(r[1])
     marks = [s(x) for x in r[3:8]]
-    rows.append(dict(id=pid, n=name, bc=bc.get(str(pid), ""), c=s(r[2]), p=marks[0], d1=marks[1], d2=marks[2], v=marks[3], so=marks[4],
+    sheet_bc = s(r[15]) if len(r) > 15 else ""
+    if re.fullmatch(r"\d+\.0", sheet_bc): sheet_bc = sheet_bc[:-2]
+    rows.append(dict(id=pid, n=name, bc=sheet_bc or bc.get(str(pid), ""), c=s(r[2]), p=marks[0], d1=marks[1], d2=marks[2], v=marks[3], so=marks[4],
                      st=s(r[8]).replace("未蛕理", "未處理"), y=[s(x) for x in r[9:13]],
                      miss=sum(1 for m in marks if m == "❌"), off=s(r[14]) == "已下架?"))
 if len(rows) < 200: sys.exit("ERR: 只讀到 %d 項產品，少於 200，不產生" % len(rows))
