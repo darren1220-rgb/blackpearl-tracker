@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>黑珍珠官網產品內容檢查總表</title>
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#16232b;--mute:#5b6b75;--line:#d7dee2;--accent:#0c6470;--accent-soft:#e2f0f1;--ok:#1f7a4d;--ok-bg:#e3f3ea;--warn:#8a5a00;--warn-bg:#fbefd2;--crit:#a3271f;--crit-bg:#fbe4e1;
+--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10181c;--card:#18242a;--ink:#e6edf0;--mute:#9aaab3;--line:#2c3b43;--accent:#5cc3cf;--accent-soft:#17343a;--ok:#74d3a2;--ok-bg:#16352a;--warn:#f0c264;--warn-bg:#3a2f12;--crit:#ff9c93;--crit-bg:#43201d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)} button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gate{max-width:380px;margin:14vh auto 0;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.gate h1{font-size:21px;margin:0 0 6px}
+.gate p{color:var(--mute);margin:0 0 16px;font-size:14px}
+.gate label{display:block;font-weight:500;margin-bottom:6px}
+.gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.gate button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:var(--card);font-weight:700;cursor:pointer}
+.gate .err{color:var(--crit);min-height:1.6em;margin:10px 0 0;font-size:14px}
+header.top{padding:22px 0 6px}
+header.top h1{font-size:clamp(20px,5vw,26px);margin:0;text-wrap:balance}
+header.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;color:var(--mute)}
+.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.stat.plain{cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.bar input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.bar select,.bar button{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+#count{color:var(--mute);font-size:13px;margin:0 0 8px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);font-weight:700;white-space:nowrap;font-size:13px;color:var(--mute)}
+td.l,th.l{text-align:left}
+td.n{min-width:200px} td.id{font-variant-numeric:tabular-nums;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.m{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:700}
+.m.y{background:var(--ok-bg);color:var(--ok)} .m.x{background:var(--crit-bg);color:var(--crit)} .m.w{background:var(--warn-bg);color:var(--warn)}
+.cat{font-size:12px;color:var(--mute)}
+.st{font-size:12.5px;text-align:left;color:var(--warn);max-width:230px}
+.yt{font-size:12.5px;color:var(--mute);text-align:left;white-space:nowrap}
+.miss{font-weight:700;font-variant-numeric:tabular-nums}
+.off{opacity:.55}
+td.ytc,td.stc{text-align:left}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:12.5px;margin:16px 0 36px}
+@media (max-width:760px){
+  .tw{border:0;background:none;overflow:visible}
+  table,tbody,tr,td{display:block;width:100%} thead{display:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:10px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px}
+  td{border:0;padding:0}
+  td.id{grid-column:1/2;text-align:left} td.n{grid-column:1/-1;text-align:left;font-weight:700;min-width:0;order:-2}
+  td.id,td.catc,td.missc{order:-1}
+  td.catc{grid-column:2/5;text-align:left} td.missc{grid-column:5/6;text-align:right}
+  td.chk::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}
+  td.ytc,td.stc{grid-column:1/-1;text-align:left} td.ytc:empty,td.stc:empty{display:none}
+  .st{max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="gate" class="wrap"><form class="gate" id="gf">
+<h1>官網產品內容檢查總表</h1>
+<p>內部資料，請輸入密碼。</p>
+<label for="pw">密碼</label>
+<input type="password" id="pw" autocomplete="current-password" autofocus required>
+<button type="submit" id="go">開啟</button>
+<p class="err" id="err" role="alert"></p>
+</form></div>
+<div id="app" class="wrap" hidden>
+<header class="top"><h1>黑珍珠官網產品內容檢查總表</h1><p id="sub"></p></header>
+<div class="stats" id="stats"></div>
+<div class="bar">
+  <input type="search" id="q" placeholder="搜尋產品名稱、編號、分類" aria-label="搜尋">
+  <select id="cat" aria-label="分類"><option value="">全部分類</option></select>
+  <select id="sort" aria-label="排序"><option value="">原表順序</option><option value="miss">缺項多的在前</option><option value="id">編號由小到大</option></select>
+  <button type="button" id="reset">清除篩選</button>
+</div>
+<p id="count"></p>
+<div class="tw"><table><thead><tr><th>編號</th><th class="l">產品名稱</th><th class="l">分類</th><th>照片</th><th>單張DM</th><th>網頁DM</th><th>官網影片</th><th>社群</th><th class="l">YouTube</th><th class="l">拍攝排程／狀態</th><th>缺項</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer>符號：有＝已放上、缺＝還沒有、待確認＝需人工再看。產品名稱可點開官網產品頁。資料來源：Drive 試算表「官網產品內容檢查總表」，<span id="src"></span>。</footer>
+</div>
+<script>
+var ENC={"s": "IhN7CZn4Wj/IEtjucShaIQ==", "i": "HI23dnGFuNkRdspl", "n": 600000};
+var CT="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";
+function b64(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function startApp(D){
+  var rows=D.rows,st={q:"",cat:"",sort:"",f:""};
+  var $=function(i){return document.getElementById(i)};
+  var COLS=[["p","照片"],["d1","單張DM"],["d2","網頁DM"],["v","官網影片"],["so","社群"]];
+  rows.forEach(function(r,i){r._i=i;r._t=(r.id+" "+r.n+" "+r.c+" "+r.st).toLowerCase();r.todo=/⚠️|🔴/.test(r.st)});
+  var live=rows.filter(function(r){return !r.off});
+  $("sub").textContent="全站掃描日期 "+D.scanned+"｜共 "+live.length+" 項產品"+(rows.length-live.length?"，另 "+(rows.length-live.length)+" 項疑似已下架":"");
+  $("src").textContent="本頁產生時間 "+D.built;
+  var tiles=[["","全部產品",rows.length]].concat(COLS.map(function(c){return[c[0],"缺"+c[1],rows.filter(function(r){return r[c[0]]==="❌"}).length]}));
+  tiles.push(["todo","有待處理註記",rows.filter(function(r){return r.todo}).length]);
+  tiles.push(["full","五項都齊全",rows.filter(function(r){return r.miss===0}).length]);
+  $("stats").innerHTML=tiles.map(function(t){return'<button type="button" class="stat" data-f="'+t[0]+'" aria-pressed="false"><b>'+t[2]+'</b><span>'+t[1]+'</span></button>'}).join("");
+  var cats={};rows.forEach(function(r){cats[r.c]=(cats[r.c]||0)+1});
+  Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c+"（"+cats[c]+"）";$("cat").appendChild(o)});
+  function mark(v){return v==="✅"?'<span class="m y">有</span>':v==="❌"?'<span class="m x">缺</span>':'<span class="m w">待確認</span>'}
+  function row(r){
+    var yt=r.y.filter(Boolean).map(function(x){return esc(x.replace("▶ ",""))}).join("、");
+    return'<tr'+(r.off?' class="off"':'')+'><td class="id">'+r.id+'</td><td class="l n"><a href="https://www.blackpearl.com.tw/productdetail_tw.php?id='+r.id+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+(r.off?'（疑似已下架）':'')+'</td><td class="l catc"><span class="cat">'+esc(r.c)+'</span></td>'+
+    COLS.map(function(c){return'<td class="chk" data-l="'+c[1]+'">'+mark(r[c[0]])+'</td>'}).join("")+
+    '<td class="ytc"><span class="yt">'+(yt?"YouTube："+yt:"")+'</span></td><td class="stc"><span class="st">'+esc(r.st.replace(/\|/g,"；"))+'</span></td><td class="missc"><span class="miss">缺 '+(r.miss==null?"-":r.miss)+'</span></td></tr>';
+  }
+  function render(){
+    var terms=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var out=rows.filter(function(r){
+      if(st.cat&&r.c!==st.cat)return false;
+      if(st.f==="todo"&&!r.todo)return false;
+      if(st.f==="full"&&r.miss!==0)return false;
+      if(st.f&&st.f!=="todo"&&st.f!=="full"&&r[st.f]!=="❌")return false;
+      for(var i=0;i<terms.length;i++)if(r._t.indexOf(terms[i])<0)return false;return true});
+    if(st.sort==="miss")out.sort(function(a,b){return(b.miss||0)-(a.miss||0)||a._i-b._i});
+    else if(st.sort==="id")out.sort(function(a,b){return a.id-b.id});
+    $("count").textContent="顯示 "+out.length+" 項，共 "+rows.length+" 項";
+    $("list").innerHTML=out.length?out.map(row).join(""):'<tr><td colspan="11" class="empty">沒有符合的產品。少打一個關鍵字，或按「清除篩選」。</td></tr>';
+    document.querySelectorAll(".stat").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===st.f?"true":"false")});
+  }
+  $("q").addEventListener("input",function(e){st.q=e.target.value;render()});
+  $("cat").addEventListener("change",function(e){st.cat=e.target.value;render()});
+  $("sort").addEventListener("change",function(e){st.sort=e.target.value;render()});
+  $("stats").addEventListener("click",function(e){var b=e.target.closest(".stat");if(!b)return;st.f=b.dataset.f;render()});
+  $("reset").addEventListener("click",function(){st={q:"",cat:"",sort:"",f:""};$("q").value="";$("cat").value="";$("sort").value="";render()});
+  render();
+}
+document.getElementById("gf").addEventListener("submit",function(e){
+  e.preventDefault();var err=document.getElementById("err"),go=document.getElementById("go");
+  if(!window.crypto||!crypto.subtle||!window.DecompressionStream){err.textContent="這個瀏覽器不支援解密，請改用新版 Chrome、Edge 或 Safari，並用 https 開啟。";return}
+  err.textContent="";go.disabled=true;go.textContent="解密中";
+  var pw=new TextEncoder().encode(document.getElementById("pw").value);
+  crypto.subtle.importKey("raw",pw,"PBKDF2",false,["deriveKey"]).then(function(k){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.s),iterations:ENC.n,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])
+  }).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.i)},k,b64(CT))
+  }).then(function(buf){return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+  }).then(function(txt){var D=JSON.parse(txt);document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;startApp(D)
+  }).catch(function(){err.textContent="密碼不正確，請再試一次。";go.disabled=false;go.textContent="開啟"});
+});
+</script>
+</body>
+</html>
