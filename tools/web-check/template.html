@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>黑珍珠官網產品內容檢查總表</title>
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#16232b;--mute:#5b6b75;--line:#d7dee2;--accent:#0c6470;--accent-soft:#e2f0f1;--ok:#1f7a4d;--ok-bg:#e3f3ea;--warn:#8a5a00;--warn-bg:#fbefd2;--crit:#a3271f;--crit-bg:#fbe4e1;
+--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10181c;--card:#18242a;--ink:#e6edf0;--mute:#9aaab3;--line:#2c3b43;--accent:#5cc3cf;--accent-soft:#17343a;--ok:#74d3a2;--ok-bg:#16352a;--warn:#f0c264;--warn-bg:#3a2f12;--crit:#ff9c93;--crit-bg:#43201d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)} button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gate{max-width:380px;margin:14vh auto 0;padding:26px 24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.gate h1{font-size:21px;margin:0 0 6px}
+.gate p{color:var(--mute);margin:0 0 16px;font-size:14px}
+.gate label{display:block;font-weight:500;margin-bottom:6px}
+.gate input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.gate button{margin-top:12px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--accent);color:var(--card);font-weight:700;cursor:pointer}
+.gate .err{color:var(--crit);min-height:1.6em;margin:10px 0 0;font-size:14px}
+header.top{padding:22px 0 6px}
+header.top h1{font-size:clamp(20px,5vw,26px);margin:0;text-wrap:balance}
+header.top p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13px;color:var(--mute)}
+.stat[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.stat.plain{cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.bar input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.bar select,.bar button{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+#count{color:var(--mute);font-size:13px;margin:0 0 8px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);font-weight:700;white-space:nowrap;font-size:13px;color:var(--mute)}
+td.l,th.l{text-align:left}
+td.n{min-width:200px} td.id{font-variant-numeric:tabular-nums;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.m{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:700}
+.m.y{background:var(--ok-bg);color:var(--ok)} .m.x{background:var(--crit-bg);color:var(--crit)} .m.w{background:var(--warn-bg);color:var(--warn)}
+.cat{font-size:12px;color:var(--mute)}
+.st{font-size:12.5px;text-align:left;color:var(--warn);max-width:230px}
+.yt{font-size:12.5px;color:var(--mute);text-align:left;white-space:nowrap}
+.miss{font-weight:700;font-variant-numeric:tabular-nums}
+.off{opacity:.55}
+td.ytc,td.stc{text-align:left}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:12.5px;margin:16px 0 36px}
+@media (max-width:760px){
+  .tw{border:0;background:none;overflow:visible}
+  table,tbody,tr,td{display:block;width:100%} thead{display:none}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:10px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px}
+  td{border:0;padding:0}
+  td.id{grid-column:1/2;text-align:left} td.n{grid-column:1/-1;text-align:left;font-weight:700;min-width:0;order:-2}
+  td.id,td.catc,td.missc{order:-1}
+  td.catc{grid-column:2/5;text-align:left} td.missc{grid-column:5/6;text-align:right}
+  td.chk::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}
+  td.ytc,td.stc{grid-column:1/-1;text-align:left} td.ytc:empty,td.stc:empty{display:none}
+  .st{max-width:none}
+}
+</style>
+</head>
+<body>
+<div id="gate" class="wrap"><form class="gate" id="gf">
+<h1>官網產品內容檢查總表</h1>
+<p>內部資料，請輸入密碼。</p>
+<label for="pw">密碼</label>
+<input type="password" id="pw" autocomplete="current-password" autofocus required>
+<button type="submit" id="go">開啟</button>
+<p class="err" id="err" role="alert"></p>
+</form></div>
+<div id="app" class="wrap" hidden>
+<header class="top"><h1>黑珍珠官網產品內容檢查總表</h1><p id="sub"></p></header>
+<div class="stats" id="stats"></div>
+<div class="bar">
+  <input type="search" id="q" placeholder="搜尋產品名稱、編號、分類" aria-label="搜尋">
+  <select id="cat" aria-label="分類"><option value="">全部分類</option></select>
+  <select id="sort" aria-label="排序"><option value="">原表順序</option><option value="miss">缺項多的在前</option><option value="id">編號由小到大</option></select>
+  <button type="button" id="reset">清除篩選</button>
+</div>
+<p id="count"></p>
+<div class="tw"><table><thead><tr><th>編號</th><th class="l">產品名稱</th><th class="l">分類</th><th>照片</th><th>單張DM</th><th>網頁DM</th><th>官網影片</th><th>社群</th><th class="l">YouTube</th><th class="l">拍攝排程／狀態</th><th>缺項</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer>符號：有＝已放上、缺＝還沒有、待確認＝需人工再看。產品名稱可點開官網產品頁。資料來源：Drive 試算表「官網產品內容檢查總表」，<span id="src"></span>。</footer>
+</div>
+<script>
+var ENC=__ENC__;
+var CT="__CT__";
+function b64(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function startApp(D){
+  var rows=D.rows,st={q:"",cat:"",sort:"",f:""};
+  var $=function(i){return document.getElementById(i)};
+  var COLS=[["p","照片"],["d1","單張DM"],["d2","網頁DM"],["v","官網影片"],["so","社群"]];
+  rows.forEach(function(r,i){r._i=i;r._t=(r.id+" "+r.n+" "+r.c+" "+r.st).toLowerCase();r.todo=/⚠️|🔴/.test(r.st)});
+  var live=rows.filter(function(r){return !r.off});
+  $("sub").textContent="全站掃描日期 "+D.scanned+"｜共 "+live.length+" 項產品"+(rows.length-live.length?"，另 "+(rows.length-live.length)+" 項疑似已下架":"");
+  $("src").textContent="本頁產生時間 "+D.built;
+  var tiles=[["","全部產品",rows.length]].concat(COLS.map(function(c){return[c[0],"缺"+c[1],rows.filter(function(r){return r[c[0]]==="❌"}).length]}));
+  tiles.push(["todo","有待處理註記",rows.filter(function(r){return r.todo}).length]);
+  tiles.push(["full","五項都齊全",rows.filter(function(r){return r.miss===0}).length]);
+  $("stats").innerHTML=tiles.map(function(t){return'<button type="button" class="stat" data-f="'+t[0]+'" aria-pressed="false"><b>'+t[2]+'</b><span>'+t[1]+'</span></button>'}).join("");
+  var cats={};rows.forEach(function(r){cats[r.c]=(cats[r.c]||0)+1});
+  Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c+"（"+cats[c]+"）";$("cat").appendChild(o)});
+  function mark(v){return v==="✅"?'<span class="m y">有</span>':v==="❌"?'<span class="m x">缺</span>':'<span class="m w">待確認</span>'}
+  function row(r){
+    var yt=r.y.filter(Boolean).map(function(x){return esc(x.replace("▶ ",""))}).join("、");
+    return'<tr'+(r.off?' class="off"':'')+'><td class="id">'+r.id+'</td><td class="l n"><a href="https://www.blackpearl.com.tw/productdetail_tw.php?id='+r.id+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+(r.off?'（疑似已下架）':'')+'</td><td class="l catc"><span class="cat">'+esc(r.c)+'</span></td>'+
+    COLS.map(function(c){return'<td class="chk" data-l="'+c[1]+'">'+mark(r[c[0]])+'</td>'}).join("")+
+    '<td class="ytc"><span class="yt">'+(yt?"YouTube："+yt:"")+'</span></td><td class="stc"><span class="st">'+esc(r.st.replace(/\|/g,"；"))+'</span></td><td class="missc"><span class="miss">缺 '+(r.miss==null?"-":r.miss)+'</span></td></tr>';
+  }
+  function render(){
+    var terms=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var out=rows.filter(function(r){
+      if(st.cat&&r.c!==st.cat)return false;
+      if(st.f==="todo"&&!r.todo)return false;
+      if(st.f==="full"&&r.miss!==0)return false;
+      if(st.f&&st.f!=="todo"&&st.f!=="full"&&r[st.f]!=="❌")return false;
+      for(var i=0;i<terms.length;i++)if(r._t.indexOf(terms[i])<0)return false;return true});
+    if(st.sort==="miss")out.sort(function(a,b){return(b.miss||0)-(a.miss||0)||a._i-b._i});
+    else if(st.sort==="id")out.sort(function(a,b){return a.id-b.id});
+    $("count").textContent="顯示 "+out.length+" 項，共 "+rows.length+" 項";
+    $("list").innerHTML=out.length?out.map(row).join(""):'<tr><td colspan="11" class="empty">沒有符合的產品。少打一個關鍵字，或按「清除篩選」。</td></tr>';
+    document.querySelectorAll(".stat").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===st.f?"true":"false")});
+  }
+  $("q").addEventListener("input",function(e){st.q=e.target.value;render()});
+  $("cat").addEventListener("change",function(e){st.cat=e.target.value;render()});
+  $("sort").addEventListener("change",function(e){st.sort=e.target.value;render()});
+  $("stats").addEventListener("click",function(e){var b=e.target.closest(".stat");if(!b)return;st.f=b.dataset.f;render()});
+  $("reset").addEventListener("click",function(){st={q:"",cat:"",sort:"",f:""};$("q").value="";$("cat").value="";$("sort").value="";render()});
+  render();
+}
+document.getElementById("gf").addEventListener("submit",function(e){
+  e.preventDefault();var err=document.getElementById("err"),go=document.getElementById("go");
+  if(!window.crypto||!crypto.subtle||!window.DecompressionStream){err.textContent="這個瀏覽器不支援解密，請改用新版 Chrome、Edge 或 Safari，並用 https 開啟。";return}
+  err.textContent="";go.disabled=true;go.textContent="解密中";
+  var pw=new TextEncoder().encode(document.getElementById("pw").value);
+  crypto.subtle.importKey("raw",pw,"PBKDF2",false,["deriveKey"]).then(function(k){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(ENC.s),iterations:ENC.n,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])
+  }).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(ENC.i)},k,b64(CT))
+  }).then(function(buf){return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+  }).then(function(txt){var D=JSON.parse(txt);document.getElementById("gate").hidden=true;document.getElementById("app").hidden=false;startApp(D)
+  }).catch(function(){err.textContent="密碼不正確，請再試一次。";go.disabled=false;go.textContent="開啟"});
+});
+</script>
+</body>
+</html>
