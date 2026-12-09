@@ -44,6 +44,8 @@ tr:last-child td{border-bottom:0}
 .m{display:inline-block;min-width:26px;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:700}
 .m.y{background:var(--ok-bg);color:var(--ok)} .m.x{background:var(--crit-bg);color:var(--crit)} .m.w{background:var(--warn-bg);color:var(--warn)}
 .cat{font-size:12px;color:var(--mute)}
+.bc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all}
+.bc i{font-style:normal;color:var(--mute);font-family:var(--body)}
 .st{font-size:12.5px;text-align:left;color:var(--warn);max-width:230px}
 .yt{font-size:12.5px;color:var(--mute);text-align:left;white-space:nowrap}
 .miss{font-weight:700;font-variant-numeric:tabular-nums}
@@ -58,6 +60,8 @@ footer{color:var(--mute);font-size:12.5px;margin:16px 0 36px}
   td{border:0;padding:0}
   td.id{grid-column:1/2;text-align:left} td.n{grid-column:1/-1;text-align:left;font-weight:700;min-width:0;order:-2}
   td.id,td.catc,td.missc{order:-1}
+  td.bcc{grid-column:1/-1;text-align:left;order:-2}
+  td.bcc .bc::before{content:"條碼 ";font-family:var(--body);color:var(--mute)}
   td.catc{grid-column:2/5;text-align:left} td.missc{grid-column:5/6;text-align:right}
   td.chk::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}
   td.ytc,td.stc{grid-column:1/-1;text-align:left} td.ytc:empty,td.stc:empty{display:none}
@@ -78,14 +82,14 @@ footer{color:var(--mute);font-size:12.5px;margin:16px 0 36px}
 <header class="top"><h1>黑珍珠官網產品內容檢查總表</h1><p id="sub"></p></header>
 <div class="stats" id="stats"></div>
 <div class="bar">
-  <input type="search" id="q" placeholder="搜尋產品名稱、編號、分類" aria-label="搜尋">
+  <input type="search" id="q" placeholder="搜尋產品名稱、條碼、編號、分類" aria-label="搜尋">
   <select id="cat" aria-label="分類"><option value="">全部分類</option></select>
   <select id="sort" aria-label="排序"><option value="">原表順序</option><option value="miss">缺項多的在前</option><option value="id">編號由小到大</option></select>
   <button type="button" id="reset">清除篩選</button>
 </div>
 <p id="count"></p>
-<div class="tw"><table><thead><tr><th>編號</th><th class="l">產品名稱</th><th class="l">分類</th><th>照片</th><th>單張DM</th><th>網頁DM</th><th>官網影片</th><th>社群</th><th class="l">YouTube</th><th class="l">拍攝排程／狀態</th><th>缺項</th></tr></thead><tbody id="list"></tbody></table></div>
-<footer>符號：有＝已放上、缺＝還沒有、待確認＝需人工再看。產品名稱可點開官網產品頁。資料來源：Drive 試算表「官網產品內容檢查總表」，<span id="src"></span>。</footer>
+<div class="tw"><table><thead><tr><th>編號</th><th class="l">產品名稱</th><th class="l">條碼</th><th class="l">分類</th><th>照片</th><th>單張DM</th><th>網頁DM</th><th>官網影片</th><th>社群</th><th class="l">YouTube</th><th class="l">拍攝排程／狀態</th><th>缺項</th></tr></thead><tbody id="list"></tbody></table></div>
+<footer>條碼取自官網產品頁的「品號」。符號：有＝已放上、缺＝還沒有、待確認＝需人工再看。產品名稱可點開官網產品頁。資料來源：Drive 試算表「官網產品內容檢查總表」，<span id="src"></span>。</footer>
 </div>
 <script>
 var ENC=__ENC__;
@@ -96,12 +100,13 @@ function startApp(D){
   var rows=D.rows,st={q:"",cat:"",sort:"",f:""};
   var $=function(i){return document.getElementById(i)};
   var COLS=[["p","照片"],["d1","單張DM"],["d2","網頁DM"],["v","官網影片"],["so","社群"]];
-  rows.forEach(function(r,i){r._i=i;r._t=(r.id+" "+r.n+" "+r.c+" "+r.st).toLowerCase();r.todo=/⚠️|🔴/.test(r.st)});
+  rows.forEach(function(r,i){r._i=i;r._t=(r.id+" "+r.n+" "+(r.bc||"")+" "+r.c+" "+r.st).toLowerCase();r.todo=/⚠️|🔴/.test(r.st)});
   var live=rows.filter(function(r){return !r.off});
   $("sub").textContent="全站掃描日期 "+D.scanned+"｜共 "+live.length+" 項產品"+(rows.length-live.length?"，另 "+(rows.length-live.length)+" 項疑似已下架":"");
   $("src").textContent="本頁產生時間 "+D.built;
   var tiles=[["","全部產品",rows.length]].concat(COLS.map(function(c){return[c[0],"缺"+c[1],rows.filter(function(r){return r[c[0]]==="❌"}).length]}));
   tiles.push(["todo","有待處理註記",rows.filter(function(r){return r.todo}).length]);
+  tiles.push(["nobc","官網沒寫條碼",rows.filter(function(r){return !r.bc}).length]);
   tiles.push(["full","五項都齊全",rows.filter(function(r){return r.miss===0}).length]);
   $("stats").innerHTML=tiles.map(function(t){return'<button type="button" class="stat" data-f="'+t[0]+'" aria-pressed="false"><b>'+t[2]+'</b><span>'+t[1]+'</span></button>'}).join("");
   var cats={};rows.forEach(function(r){cats[r.c]=(cats[r.c]||0)+1});
@@ -109,7 +114,7 @@ function startApp(D){
   function mark(v){return v==="✅"?'<span class="m y">有</span>':v==="❌"?'<span class="m x">缺</span>':'<span class="m w">待確認</span>'}
   function row(r){
     var yt=r.y.filter(Boolean).map(function(x){return esc(x.replace("▶ ",""))}).join("、");
-    return'<tr'+(r.off?' class="off"':'')+'><td class="id">'+r.id+'</td><td class="l n"><a href="https://www.blackpearl.com.tw/productdetail_tw.php?id='+r.id+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+(r.off?'（疑似已下架）':'')+'</td><td class="l catc"><span class="cat">'+esc(r.c)+'</span></td>'+
+    return'<tr'+(r.off?' class="off"':'')+'><td class="id">'+r.id+'</td><td class="l n"><a href="https://www.blackpearl.com.tw/productdetail_tw.php?id='+r.id+'" target="_blank" rel="noopener">'+esc(r.n)+'</a>'+(r.off?'（疑似已下架）':'')+'</td><td class="l bcc"><span class="bc">'+(r.bc?esc(r.bc):'<i>無</i>')+'</span></td><td class="l catc"><span class="cat">'+esc(r.c)+'</span></td>'+
     COLS.map(function(c){return'<td class="chk" data-l="'+c[1]+'">'+mark(r[c[0]])+'</td>'}).join("")+
     '<td class="ytc"><span class="yt">'+(yt?"YouTube："+yt:"")+'</span></td><td class="stc"><span class="st">'+esc(r.st.replace(/\|/g,"；"))+'</span></td><td class="missc"><span class="miss">缺 '+(r.miss==null?"-":r.miss)+'</span></td></tr>';
   }
@@ -119,12 +124,13 @@ function startApp(D){
       if(st.cat&&r.c!==st.cat)return false;
       if(st.f==="todo"&&!r.todo)return false;
       if(st.f==="full"&&r.miss!==0)return false;
-      if(st.f&&st.f!=="todo"&&st.f!=="full"&&r[st.f]!=="❌")return false;
+      if(st.f==="nobc"&&r.bc)return false;
+      if(st.f&&st.f!=="todo"&&st.f!=="full"&&st.f!=="nobc"&&r[st.f]!=="❌")return false;
       for(var i=0;i<terms.length;i++)if(r._t.indexOf(terms[i])<0)return false;return true});
     if(st.sort==="miss")out.sort(function(a,b){return(b.miss||0)-(a.miss||0)||a._i-b._i});
     else if(st.sort==="id")out.sort(function(a,b){return a.id-b.id});
     $("count").textContent="顯示 "+out.length+" 項，共 "+rows.length+" 項";
-    $("list").innerHTML=out.length?out.map(row).join(""):'<tr><td colspan="11" class="empty">沒有符合的產品。少打一個關鍵字，或按「清除篩選」。</td></tr>';
+    $("list").innerHTML=out.length?out.map(row).join(""):'<tr><td colspan="12" class="empty">沒有符合的產品。少打一個關鍵字，或按「清除篩選」。</td></tr>';
     document.querySelectorAll(".stat").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===st.f?"true":"false")});
   }
   $("q").addEventListener("input",function(e){st.q=e.target.value;render()});
