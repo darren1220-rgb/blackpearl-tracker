@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>黑珍珠集團AI模組</title>
+<style>
+:root{--bg:#f4f3ef;--surface:#fff;--ink:#1d1d1f;--muted:#6a6a70;--line:#e2dfd6;--accent:#c8102e;--gold:#b8924a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:36px 20px 48px}
+header{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.wordmark{height:34px;max-width:80%;width:auto}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:800;letter-spacing:.06em;margin-top:18px;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin-top:6px}
+.brands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 34px;margin-top:22px}
+.brands img{height:64px;width:auto}
+.brands img.wide{height:26px}
+h2{font-size:.9rem;color:var(--muted);font-weight:600;letter-spacing:.12em;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:22px 22px 20px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08);outline:none}
+.card b{font-size:1.25rem}
+.card p{color:var(--muted);font-size:.95rem}
+.tag{align-self:flex-start;font-size:.78rem;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:1px 10px}
+.go{margin-top:6px;font-weight:700;color:var(--accent)}
+footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.82rem}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="wordmark" src="img/blackpearl-wordmark.png" alt="BLACKPEARL">
+    <h1>黑珍珠集團AI模組</h1>
+    <p class="sub">公司內部使用的 AI 工具入口，點卡片就開</p>
+    <div class="brands">
+      <img src="img/blackpearl-1994.png" alt="黑珍珠 BlackPearl Since 1994">
+      <img src="img/yumspray.png" alt="揚軒食品 YUMSPRAY">
+      <img class="wide" src="img/spraycare.png" alt="SprayCare+">
+    </div>
+  </header>
+
+  <h2>模組</h2>
+  <div class="grid">
+    <a class="card" href="https://darren1220-rgb.github.io/blackpearl-tracker/qa/">
+      <span class="tag">需輸入密碼</span>
+      <b>產品問答題庫</b>
+      <p>回覆客戶產品問題用的標準答案，可搜尋。平日早上自動更新。</p>
+      <span class="go">開啟 →</span>
+    </a>
+    <a class="card" href="https://darren1220-rgb.github.io/lucky-draw/">
+      <span class="tag">每天 17:37 更新</span>
+      <b>羊年抽獎每日戰況</b>
+      <p>33 週年羊年噴蠟抽獎活動的序號登錄與中獎進度。</p>
+      <span class="go">開啟 →</span>
+    </a>
+  </div>
+
+  <footer>黑珍珠集團｜黑珍珠 BlackPearl・揚軒食品・福禹達生技</footer>
+</div>
+</body>
+</html>
